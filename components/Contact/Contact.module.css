@@ -1,0 +1,89 @@
+.contact {
+    padding: 20px;
+    position: relative;
+        min-height: 600px;
+        overflow: hidden;
+}
+
+.container {
+    display: flex;
+
+}
+.locationCard {
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 35px 22px;
+    background-color: #30422c;
+    text-align: center;
+    z-index: 2;
+    position: absolute;
+top: 375px;
+       
+}
+.locationCard::before {
+    content: "";
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+
+    border: 1px solid #fff;
+    pointer-events: none; }
+
+.locationTitle {
+    font-family: var(--font-old-standard);
+        font-size: 20px;
+        color: #fff;
+        margin-bottom: 15px;
+}
+
+.address {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    font-family: var(--font-libre);
+        color: #fff;
+    text-decoration: none;
+font-size: 16px;
+    transition: opacity 0.3s ease;
+}
+
+.address:hover {
+    opacity: 0.8;
+}
+
+.phone {
+    display: inline-block;
+    font-family: var(--font-libre);
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.phone:hover {
+    opacity: 0.8;
+}
+
+
+        .bg {
+            object-fit: cover;
+            z-index: 0;
+        }
+    
+        .overlay {
+            position: absolute;
+            inset: 0;
+    
+            /* чорна тінь поверх картинки */
+            background: rgba(0, 0, 0, 0.5);
+    
+            z-index: 1;
+        }

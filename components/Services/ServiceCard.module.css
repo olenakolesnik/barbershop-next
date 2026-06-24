@@ -1,0 +1,83 @@
+.card {
+    width: 100%;
+
+    padding: 20px 16px;
+
+    border: 2px solid #d8b98d;
+    background: transparent;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 0 5px;
+    margin-left: 0;
+    max-width: calc(100% - 24px);
+}
+
+.iconBox {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background-color: #511d12;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    max-width: 194px;
+
+    font-family: var(--font-old-standard);
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #fff;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.description {
+
+    font-size: 14px;
+    line-height: 143%;
+    color: #fff;
+}
+
+.info {
+    margin-top: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 24px;
+    color: #fff;
+}
+
+.price {
+    font-family: var(--font-libre);
+    font-size: 14px;
+    color:#fff;
+    font-weight: 700; 
+}
+    .clock {
+        font-family: var(--font-libre);
+            font-weight: 400;
+            font-size: 14px;
+            color: #fff;  
+    }
