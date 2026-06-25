@@ -31,8 +31,8 @@ export default function Contact() {
       <span>Львів, вул. Кульпарківська, 93</span>
     </a>
 
-    <a href="tel:+380631256556" className={css.phone}>
-      +38 (063) 125 65 56
+    <a href="tel:+380777777777" className={css.phone}>
+      +38 (077) 777 77 77
     </a>
           </div>
           </div>

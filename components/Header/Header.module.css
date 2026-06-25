@@ -1,0 +1,15 @@
+.header {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 11px;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 150px;
+}
+.container {
+    display: flex;
+    gap: 95px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}

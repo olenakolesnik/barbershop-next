@@ -10,15 +10,18 @@
 
 }
 .locationCard {
-    max-width: 320px;
+    width: 320px;
+        max-width: calc(100% - 40px);
     margin: 0 auto;
     padding: 35px 22px;
     background-color: #30422c;
     text-align: center;
+    align-items: center;
     z-index: 2;
     position: absolute;
-top: 375px;
-       
+       bottom: 20px;
+       left: 50%;
+       transform: translateX(-50%);
 }
 .locationCard::before {
     content: "";
