@@ -1,15 +1,32 @@
 .header {
-    padding-left: 20px;
-    padding-right: 20px;
-    padding-top: 11px;
     position: relative;
-    z-index: 5;
-    margin-bottom: 150px;
+    z-index: 3;
+    width: 100%;
 }
+
 .container {
+    position: relative;
     display: flex;
-    gap: 95px;
-    text-align: center;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 20px;
+}
+
+.iconBtn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    display: flex;
     align-items: center;
     justify-content: center;
 }
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); }
