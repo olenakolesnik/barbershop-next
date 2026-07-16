@@ -16,7 +16,7 @@
     width: 320px;
     max-width: calc(100% - 40px);
 
-    margin: 120px auto 0;
+    margin: 220px auto 0;
 
     padding: 0 10px;
 
@@ -43,8 +43,6 @@
     position: absolute;
     inset: 0;
 
-    /* чорна тінь поверх картинки */
-    background: rgba(0, 0, 0, 0.5);
 
     z-index: 1;
     background:  linear-gradient(180deg,

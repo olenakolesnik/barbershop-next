@@ -1,9 +1,15 @@
 .header {
-    position: relative;
-    z-index: 3;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
     width: 100%;
+background: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
-
+.header.scrolled {
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+        background: #0a0102;
+}
 .container {
     position: relative;
     display: flex;
@@ -30,3 +36,73 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%); }
+
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+    
+            background: rgba(0, 0, 0, 0.5);
+    
+            opacity: 0;
+            visibility: hidden;
+    
+            transition: 0.3s;
+    
+            z-index: 999;
+        }
+    
+        .overlayOpen {
+            opacity: 1;
+            visibility: visible;
+        }
+    
+        .menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+    
+            width: 100%;
+            max-width: 100%;
+            height: 300px;
+    
+            box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+                background: #0a0102;
+    
+            transition: left 0.3s ease;
+    
+            z-index: 1000;
+    
+            padding: 32px 24px;
+        }
+    
+        .menuOpen {
+       left: 0;
+        }
+                .menuList {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 30px;
+        text-align: center;
+        align-items: center;
+                    padding-top: 47px;
+        
+                    list-style: none;
+                }
+        
+                .menuList a {
+                    text-decoration: none;
+                    font-family: var(--font-libre);
+                        color: #fff;
+                }
+                                .closeBtn {
+                                    position: absolute;
+                                    top: 20px;
+                                    left: 20px;
+                
+                                    border: none;
+                                    background: none;
+                
+                                    font-size: 28px;
+                                    cursor: pointer;
+                                }

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import css from './Hero.module.css';
-import Header from '../Header/Header';
+
 
 export default function Hero() {
   return (
@@ -16,7 +16,6 @@ export default function Hero() {
           />
         <div className={css.overlay}></div>
         <div className={css.container}>
-          <Header/>
           <div className={css.heroCard}>
         
       <h1 className={css.title}>the MAIN barbershop</h1>

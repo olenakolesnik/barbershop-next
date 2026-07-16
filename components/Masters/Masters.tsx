@@ -34,7 +34,7 @@ export default function Masters() {
              <div className={css.overlay}></div>
 
 <div className={css.info}>
-  <h3 className={css.subtitle}>Олег</h3>
+  <h3 className={css.subtitle}>Валентин</h3>
   <p className={css.text}>Старший майстер</p>
 </div>
           </div>
@@ -50,8 +50,8 @@ export default function Masters() {
            <div className={css.overlay}></div>
 
 <div className={css.info}>
-  <h3 className={css.subtitle}>Олег</h3>
-  <p className={css.text}>Старший майстер</p>
+  <h3 className={css.subtitle}>Марія</h3>
+  <p className={css.text}>Майстер</p>
             </div>
             </div>
             <div className={css.masterCard}>
@@ -65,8 +65,8 @@ export default function Masters() {
            <div className={css.overlay}></div>
 
 <div className={css.info}>
-  <h3 className={css.subtitle}>Олег</h3>
-  <p className={css.text}>Старший майстер</p>
+  <h3 className={css.subtitle}>Сергій</h3>
+  <p className={css.text}>Майстер</p>
               </div>
               </div>
           </div>  
