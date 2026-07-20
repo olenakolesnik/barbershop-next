@@ -1,0 +1,303 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(15, 15, 15, 0.72);
+    backdrop-filter: blur(4px);
+
+    overflow-y: auto;
+}
+
+.modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+
+    font-family: var(--font-old-standard);
+        font-weight: 700;
+        font-size: 20px;
+        color: #f1d8b0;
+box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.15);
+    background: #0a0102;
+    border-radius: 4px;
+}
+
+.closeButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+
+    color: #1a1a1a;
+    background-color: transparent;
+    border: none;
+
+    cursor: pointer;
+    transition: color 200ms ease;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+    color: #9b7b4f;
+}
+
+.title {
+    margin-bottom: 9px;
+
+    font-family: var(--font-old-standard);
+    font-size: 20px;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.description {
+    max-width: 150px;
+   margin: 0 auto;
+    font-family: var(--font-libre);
+        font-weight: 400;
+        font-size: 14px;
+        text-align: center;
+        color: #fff;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+}
+.datePickerWrapper {
+    width: 100%;
+}
+
+.datePickerWrapper input {
+    width: 100%;
+}
+
+.datePickerWrapper input::placeholder {
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(21, 18, 15, 0.5);
+}
+.datePickerPopper {
+    z-index: 1100;
+}
+
+.calendar {
+    padding: 12px;
+
+    font-family: var(--font-libre);
+    color: #15120f;
+
+    background-color: #f7f4ef;
+    border: 1px solid rgba(21, 18, 15, 0.2);
+    border-radius: 4px;
+
+    box-shadow: 0 12px 35px rgba(21, 18, 15, 0.18);
+}
+
+.calendar :global(.react-datepicker__header) {
+    padding-top: 12px;
+
+    background-color: transparent;
+    border-bottom: 1px solid rgba(21, 18, 15, 0.15);
+}
+
+.calendar :global(.react-datepicker__current-month) {
+    margin-bottom: 12px;
+
+    font-family: var(--font-old-standard);
+    font-size: 16px;
+    font-weight: 500;
+    color: #15120f;
+}
+
+.calendar :global(.react-datepicker__day-name) {
+    color: rgba(21, 18, 15, 0.6);
+}
+
+.calendar :global(.react-datepicker__day),
+.calendar :global(.react-datepicker__day-name) {
+    width: 36px;
+    height: 36px;
+    margin: 2px;
+
+    line-height: 36px;
+    border-radius: 50%;
+}
+
+.calendar :global(.react-datepicker__day:hover) {
+    color: #ffffff;
+    background-color: #8b6f47;
+}
+
+.calendar :global(.react-datepicker__day--selected) {
+    color: #ffffff;
+    background-color: #15120f;
+}
+
+.calendar :global(.react-datepicker__day--keyboard-selected) {
+    color: #ffffff;
+    background-color: #8b6f47;
+}
+
+.calendar :global(.react-datepicker__day--today) {
+    font-weight: 500;
+    border: 1px solid #15120f;
+}
+
+.calendar :global(.react-datepicker__day--disabled) {
+    color: rgba(21, 18, 15, 0.25);
+}
+
+.calendar :global(.react-datepicker__day--disabled:hover) {
+    color: rgba(21, 18, 15, 0.25);
+    background-color: transparent;
+}
+
+.calendar :global(.react-datepicker__navigation-icon::before) {
+    border-color: #15120f;
+}
+
+.calendar :global(.react-datepicker__triangle) {
+    display: none;
+}
+.input,
+.textarea {
+    width: 100%;
+
+    padding: 16px 20px;
+
+    font: inherit;
+    color: #1a1a1a;
+
+background-color: #fff;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    outline: none;
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #9b7b4f;
+    box-shadow: 0 0 0 2px rgba(155, 123, 79, 0.18);
+}
+.input::placeholder, .textarea::placeholder {
+        font-weight: 400;
+        font-size: 14px;
+        color: #15120f;
+        opacity: 0.5;
+}
+.textarea {
+    resize: vertical;
+}
+
+.submitButton {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 6px;
+
+    font: inherit;
+    font-family: var(--font-libre);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: #fff;
+    color: #ffffff;
+    text-transform: uppercase;
+
+    background-color: #511d21;
+    border: none;
+
+    cursor: pointer;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.submitButton:hover,
+.submitButton:focus-visible {
+    color: #1a1a1a;
+    background-color: #c7a978;
+}
+.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 0 20px;
+
+    text-align: center;
+}
+
+.successIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+
+    font-size: 42px;
+    line-height: 1;
+    color: #ffffff;
+
+    background-color: #15120f;
+    border-radius: 50%;
+}
+
+.success .description {
+    max-width: 320px;
+    margin-bottom: 32px;
+    font-family: var(--font-libre);
+        font-weight: 400;
+        font-size: 14px;
+        text-align: center;
+        color: #fff;
+}
+
+@media screen and (max-width: 767px) {
+    .overlay {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .modal {
+        margin: auto 0;
+        padding: 44px 20px 28px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+}
