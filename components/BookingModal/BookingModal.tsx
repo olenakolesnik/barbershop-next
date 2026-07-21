@@ -1,15 +1,18 @@
 "use client";
 
 import {
+  ChangeEvent,
   FormEvent,
   useCallback,
   useEffect,
   useState,
 } from "react";
+
 import Image from "next/image";
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
+
 import css from "./BookingModal.module.css";
 
 interface BookingModalProps {
@@ -17,59 +20,207 @@ interface BookingModalProps {
   onClose: () => void;
 }
 
+interface FormValues {
+  name: string;
+  phone: string;
+  message: string;
+}
+
+interface FormErrors {
+  name?: string;
+  phone?: string;
+  date?: string;
+  message?: string;
+}
+
+const initialFormValues: FormValues = {
+  name: "",
+  phone: "",
+  message: "",
+};
+
 export default function BookingModal({
   isOpen,
   onClose,
 }: BookingModalProps) {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-    const [isSuccess, setIsSuccess] = useState(false);
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [formValues, setFormValues] =
+    useState<FormValues>(initialFormValues);
+
+  const [selectedDate, setSelectedDate] =
+    useState<Date | null>(null);
+
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const [isCalendarOpen, setIsCalendarOpen] =
+    useState(false);
+
+  const resetForm = useCallback(() => {
+    setFormValues(initialFormValues);
+    setSelectedDate(null);
+    setErrors({});
+    setIsCalendarOpen(false);
+  }, []);
 
   const handleClose = useCallback(() => {
     setIsSuccess(false);
-    setSelectedDate(null);
+    resetForm();
     onClose();
-  }, [onClose]);
+  }, [onClose, resetForm]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        handleClose();
+      if (event.key !== "Escape") {
+        return;
       }
+
+      if (isCalendarOpen) {
+        setIsCalendarOpen(false);
+        return;
+      }
+
+      handleClose();
     };
 
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener(
+        "keydown",
+        handleKeyDown,
+      );
+
       document.body.style.overflow = "";
     };
-  }, [isOpen, handleClose]);
+  }, [isOpen, isCalendarOpen, handleClose]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const validateForm = () => {
+    const newErrors: FormErrors = {};
+
+    const trimmedName = formValues.name.trim();
+    const trimmedPhone = formValues.phone.trim();
+    const trimmedMessage = formValues.message.trim();
+
+    if (!trimmedName) {
+      newErrors.name = "Введіть ваше ім’я";
+    } else if (trimmedName.length < 2) {
+      newErrors.name =
+        "Ім’я повинно містити щонайменше 2 символи";
+    } else if (trimmedName.length > 50) {
+      newErrors.name =
+        "Ім’я не повинно перевищувати 50 символів";
+    } else if (
+      !/^[А-Яа-яІіЇїЄєҐґA-Za-z'’\-\s]+$/.test(
+        trimmedName,
+      )
+    ) {
+      newErrors.name =
+        "Ім’я може містити лише літери";
+    }
+
+    const phoneDigits = trimmedPhone.replace(/\D/g, "");
+
+    if (!trimmedPhone) {
+      newErrors.phone = "Введіть номер телефону";
+    } else if (
+      phoneDigits.length !== 10 &&
+      phoneDigits.length !== 12
+    ) {
+      newErrors.phone =
+        "Введіть коректний номер телефону";
+    } else if (
+      phoneDigits.length === 12 &&
+      !phoneDigits.startsWith("380")
+    ) {
+      newErrors.phone =
+        "Номер повинен починатися з +380";
+    } else if (
+      phoneDigits.length === 10 &&
+      !phoneDigits.startsWith("0")
+    ) {
+      newErrors.phone =
+        "Введіть номер у форматі 0XXXXXXXXX";
+    }
 
     if (!selectedDate) {
+      newErrors.date = "Оберіть бажану дату";
+    } else {
+      const today = new Date();
+
+      today.setHours(0, 0, 0, 0);
+
+      const chosenDate = new Date(selectedDate);
+
+      chosenDate.setHours(0, 0, 0, 0);
+
+      if (chosenDate < today) {
+        newErrors.date =
+          "Не можна обрати дату в минулому";
+      }
+    }
+
+    if (trimmedMessage.length > 500) {
+      newErrors.message =
+        "Коментар не повинен перевищувати 500 символів";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleInputChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = event.target;
+
+    setFormValues((previousValues) => ({
+      ...previousValues,
+      [name]: value,
+    }));
+
+    setErrors((previousErrors) => ({
+      ...previousErrors,
+      [name]: undefined,
+    }));
+  };
+
+  const handleDateChange = (date: Date | null) => {
+    setSelectedDate(date);
+    setIsCalendarOpen(false);
+
+    setErrors((previousErrors) => ({
+      ...previousErrors,
+      date: undefined,
+    }));
+  };
+
+  const handleSubmit = (
+    event: FormEvent<HTMLFormElement>,
+  ) => {
+    event.preventDefault();
+
+    const isValid = validateForm();
+
+    if (!isValid || !selectedDate) {
       return;
     }
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
     const bookingData = {
-      name: formData.get("name"),
-      phone: formData.get("phone"),
+      name: formValues.name.trim(),
+      phone: formValues.phone.trim(),
       date: selectedDate,
-      message: formData.get("message"),
+      message: formValues.message.trim(),
     };
 
     console.log(bookingData);
 
-    form.reset();
-    setSelectedDate(null);
+    resetForm();
     setIsSuccess(true);
   };
 
@@ -80,8 +231,8 @@ export default function BookingModal({
   return (
     <div
       className={css.overlay}
-      onMouseDown={handleClose}
       role="presentation"
+      onMouseDown={handleClose}
     >
       <div
         className={css.modal}
@@ -106,7 +257,10 @@ export default function BookingModal({
 
         {isSuccess ? (
           <div className={css.success}>
-            <div className={css.successIcon} aria-hidden="true">
+            <div
+              className={css.successIcon}
+              aria-hidden="true"
+            >
               ✓
             </div>
 
@@ -120,7 +274,8 @@ export default function BookingModal({
             <p className={css.description}>
               Ваш запис успішно прийнято.
               <br />
-              Ми зв&apos;яжемося з вами найближчим часом.
+              Ми зв&apos;яжемося з вами найближчим
+              часом.
             </p>
 
             <button
@@ -147,18 +302,37 @@ export default function BookingModal({
             <form
               className={css.form}
               onSubmit={handleSubmit}
+              noValidate
             >
               <label className={css.field}>
-                <span className={css.label}>Ваше ім’я</span>
+                <span className={css.label}>
+                  Ваше ім’я
+                </span>
 
                 <input
-                  className={css.input}
+                  className={`${css.input} ${
+                    errors.name ? css.inputError : ""
+                  }`}
                   type="text"
                   name="name"
+                  value={formValues.name}
+                  onChange={handleInputChange}
                   placeholder="Введіть ім’я"
                   autoComplete="name"
-                  required
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={
+                    errors.name ? "name-error" : undefined
+                  }
                 />
+
+                {errors.name && (
+                  <span
+                    id="name-error"
+                    className={css.error}
+                  >
+                    {errors.name}
+                  </span>
+                )}
               </label>
 
               <label className={css.field}>
@@ -167,50 +341,123 @@ export default function BookingModal({
                 </span>
 
                 <input
-                  className={css.input}
+                  className={`${css.input} ${
+                    errors.phone ? css.inputError : ""
+                  }`}
                   type="tel"
                   name="phone"
+                  value={formValues.phone}
+                  onChange={handleInputChange}
                   placeholder="+38 (___) ___-__-__"
                   autoComplete="tel"
-                  required
+                  inputMode="tel"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={
+                    errors.phone ? "phone-error" : undefined
+                  }
                 />
+
+                {errors.phone && (
+                  <span
+                    id="phone-error"
+                    className={css.error}
+                  >
+                    {errors.phone}
+                  </span>
+                )}
               </label>
+
+              <div className={css.field}>
+                <label
+                  className={css.label}
+                  htmlFor="booking-date"
+                >
+                  Бажана дата
+                </label>
+
+                <DatePicker
+                  id="booking-date"
+                  selected={selectedDate}
+                  open={isCalendarOpen}
+                  onInputClick={() =>
+                    setIsCalendarOpen(true)
+                  }
+                  onClickOutside={() =>
+                    setIsCalendarOpen(false)
+                  }
+                  onChange={handleDateChange}
+                  onCalendarClose={() =>
+                    setIsCalendarOpen(false)
+                  }
+                  shouldCloseOnSelect
+                  minDate={new Date()}
+                  dateFormat="dd.MM.yyyy"
+                  placeholderText="Оберіть дату"
+                  className={`${css.input} ${
+                    errors.date ? css.inputError : ""
+                  }`}
+                  wrapperClassName={
+                    css.datePickerWrapper
+                  }
+                  calendarClassName={css.calendar}
+                  popperClassName={css.datePickerPopper}
+                  name="date"
+                  autoComplete="off"
+                  ariaInvalid={
+                    errors.date ? "true" : "false"
+                  }
+                  ariaDescribedBy={
+                    errors.date ? "date-error" : undefined
+                  }
+                />
+
+                {errors.date && (
+                  <span
+                    id="date-error"
+                    className={css.error}
+                  >
+                    {errors.date}
+                  </span>
+                )}
+              </div>
 
               <label className={css.field}>
                 <span className={css.label}>
-                  Бажана дата
+                  Коментар
                 </span>
 
-                    <DatePicker
-  selected={selectedDate}
-  open={isCalendarOpen}
-  onInputClick={() => setIsCalendarOpen(true)}
-  onClickOutside={() => setIsCalendarOpen(false)}
-  onChange={(date: Date | null) => {
-    setSelectedDate(date);
-    setIsCalendarOpen(false);
-  }}
-  minDate={new Date()}
-  dateFormat="dd.MM.yyyy"
-  placeholderText="Оберіть дату"
-  className={css.input}
-  wrapperClassName={css.datePickerWrapper}
-  calendarClassName={css.calendar}
-  popperClassName={css.datePickerPopper}
-  name="date"
-  required
-/>
-              </label>
-
-              <label className={css.field}>
-                <span className={css.label}>Коментар</span>
-
                 <textarea
-                  className={css.textarea}
+                  className={`${css.textarea} ${
+                    errors.message
+                      ? css.inputError
+                      : ""
+                  }`}
                   name="message"
+                  value={formValues.message}
+                  onChange={handleInputChange}
                   placeholder="Наприклад, бажаний час запису, послуга"
                   rows={3}
+                  maxLength={500}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={
+                    errors.message
+                      ? "message-error"
+                      : undefined
+                  }
                 />
+
+                <span className={css.characterCount}>
+                  {formValues.message.length}/500
+                </span>
+
+                {errors.message && (
+                  <span
+                    id="message-error"
+                    className={css.error}
+                  >
+                    {errors.message}
+                  </span>
+                )}
               </label>
 
               <button

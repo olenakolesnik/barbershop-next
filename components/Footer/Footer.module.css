@@ -96,3 +96,37 @@
     opacity: 0.5;
     color: #fff;
 }
+
+@media (min-width: 768px) {
+    .footer {
+        padding: 60px 124px;
+    }
+    .box {
+        display: flex;
+        justify-content: space-between;
+    }
+        .nav a:hover,
+        .nav a:focus,
+        .socials a:hover,
+        .socials a:focus {
+            color: #f1d6b0;
+        }
+        .socialsBox {
+            display: flex;
+            gap: 60px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .bottom {
+           flex-direction: row;
+          gap: 50px;
+        }
+        .socials {
+            margin-bottom: 0;
+        }
+                .formRow button:hover,
+                .formRow button:focus-visible {
+                    color: #1a1a1a;
+                    background-color: #c7a978;
+                }
+}

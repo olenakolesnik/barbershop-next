@@ -28,19 +28,16 @@
 
 @media (min-width: 768px) {
     .about {
-        padding: 96px 0;
+        padding: 63px 59px;
     }
 
-    .title {
-        font-size: 72px;
-    }
 
     .content {
         max-width: 720px;
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
     .about {
         padding: 110px 0;
     }

@@ -38,16 +38,25 @@
 
 @media (min-width: 768px) {
     .advantages {
-        padding: 96px 0;
+        padding: 59px;
     }
 
     .title {
-        font-size: 72px;
+        font-size: 16px;
     }
-
+.icon {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+}
     .content {
-        max-width: 720px;
+        max-width: 650px;
     }
+    .box {
+        display: flex;
+        gap: 29px;
+    }
+   
 }
 
 @media (min-width: 1280px) {

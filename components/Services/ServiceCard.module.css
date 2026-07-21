@@ -81,3 +81,21 @@
             font-size: 14px;
             color: #fff;  
     }
+        @media (min-width: 768px) {
+            .card {
+                padding: 55px 20px;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .description {
+                font-size: 16px;
+            }
+            .price {
+                font-size: 16px;
+            }
+            .clock {
+                font-size: 16px;
+            }
+            
+        }

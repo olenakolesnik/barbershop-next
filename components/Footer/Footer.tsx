@@ -7,6 +7,7 @@ export default function Footer() {
   return (
     <footer className={css.footer}>
       <div className="container">
+        <div className={css.box}>
         <nav className={css.nav}>
           <a href="#about">Про нас</a>
           <a href="#services">Послуги</a>
@@ -20,7 +21,8 @@ export default function Footer() {
           </a>
           <p>Львів, вул. Кульпарківська, 93</p>
         </div>
-
+        </div>
+        <div className={css.socialsBox}>
         <form className={css.form}>
           <label className={css.label}>Підписуйтесь</label>
 
@@ -34,7 +36,7 @@ export default function Footer() {
           <a href="#" aria-label="Facebook"><Image src="./icons/fb.svg" alt="Facebook" width={13} height={25}/></a>
           <a href="#" aria-label="Instagram"><Image src="./icons/inst.svg" alt="Instagram" width={20} height={20}/></a>
         </div>
-
+</div>
         <div className={css.bottom}>
           <p>Всі права захищені. © Themainbarbershop 2025</p>
           <p>Розробка</p>
