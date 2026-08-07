@@ -55,6 +55,12 @@
      object-position: center top;
      z-index: 0;
  }
+ .bgTablet {
+     display: none;
+     object-fit: cover;
+     object-position: center top;
+     z-index: 0;
+ }
 .btn {
     border: 1px solid #fff;
         min-width: 300px;
@@ -84,4 +90,23 @@
        width: 64px;
         height: 64px;
         background: rgba(48, 66, 44, 0.8);
+}
+@media (min-width: 768px) {
+.heroCard {
+    width: 100%;
+    max-width: 100%;
+    margin: 320px auto 0;
+   height: 100%;
+    padding: 0 46px;
+}
+.btn {
+    min-width: 400px;
+    height: 60px;   
+}
+.bg {
+    display: none;
+}
+.bgTablet {
+    display: block;
+}
 }

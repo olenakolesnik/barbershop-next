@@ -9,3 +9,35 @@
     height: 100%;
     object-fit: cover;
 }
+.imageWrapper {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .galleryMobile {
+        display: none;
+    }
+    .gallery {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        overflow: hidden;
+      
+    }
+
+    .imageWrapper {
+        display: block;
+        position: relative;
+
+        width: 53vw;
+        height: 350px;
+
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+    .galleryTablet {
+        display: block;
+        object-fit: cover;
+    }
+}

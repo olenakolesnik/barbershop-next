@@ -14,6 +14,13 @@ export default function Contact() {
             priority
             className={css.bg}
           />
+           <Image
+            src="/images/mapTab.webp"
+            alt="map"
+            fill
+            priority
+            className={css.bgTablet}
+          />
           <div className={css.overlay}></div>
   <div className={css.locationCard}>
     <h2 className={css.locationTitle}>The Main Barbershop</h2>

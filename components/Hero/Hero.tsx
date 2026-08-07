@@ -17,13 +17,20 @@ export default function Hero() {
             fill
             priority
             className={css.bg}
+        />
+         <Image
+            src="/images/heroTab.webp"
+            alt="boy"
+            fill
+            priority
+            className={css.bgTablet}
           />
         <div className={css.overlay}></div>
         <div className={css.container}>
           <div className={css.heroCard}>
         
       <h1 className={css.title}>the MAIN barbershop</h1>
-      <p className={css.text}>Стиль, точність, характер – <br/>
+      <p className={css.text}>Стиль, точність, характер –
               твоя ідеальна стрижка тут!</p>
             <button className={css.btn} type='button'
             onClick={() => setIsBookingModalOpen(true)}>Записатись</button>
@@ -32,8 +39,8 @@ export default function Hero() {
          <a href="#" aria-label="Facebook"><Image src="/icons/fb.svg" alt="Facebook" width={13} height={25}/></a>
                   <a href="#" aria-label="Instagram"><Image src="/icons/Inst.svg" alt="Instagram" width={20} height={20}/></a>
           </div>
-          <a href="#contact" className={css.bookingBtn}><Image src="/icons/calendarmob.svg" alt="calendar" width={24} height={24}/>
-  </a>
+          <button className={css.bookingBtn} type='button' onClick={() => setIsBookingModalOpen(true)}><Image src="/icons/calendarmob.svg" alt="calendar" width={24} height={24}/>
+  </button>
           </div>
       </section>
        <BookingModal

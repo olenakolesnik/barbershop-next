@@ -80,7 +80,11 @@ font-size: 16px;
             object-fit: cover;
             z-index: 0;
         }
-    
+ .bgTablet {
+            display: none;
+            object-fit: cover;
+            z-index: 0;
+        }   
         .overlay {
             position: absolute;
             inset: 0;
@@ -90,3 +94,26 @@ font-size: 16px;
     
             z-index: 1;
         }
+                 @media (min-width: 768px) {
+                    .contact {
+                        padding: 30px;
+                    }
+                                        .locationTitle {
+                                            font-size: 24px;
+                                        }
+                                        .adress {
+                                            font-size: 20px;
+                                        }
+                                        .phone {
+                                            font-size: 24px;
+                                        }
+                                        .locationCard {
+                                            width: 372px;
+                                        }
+                                        .bg {
+                                            display: none;
+                                        }
+                                        .bgTablet {
+                                            display: block;
+                                        }
+                 }
