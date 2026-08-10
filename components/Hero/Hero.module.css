@@ -138,6 +138,8 @@
         .heroCard {
            
             margin: 220px auto 0;
-            
-        }
+            }
+            .btn:hover {
+                background: #511D21;
+            }
 }

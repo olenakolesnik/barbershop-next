@@ -131,7 +131,17 @@
                 }
             }        
 @media (min-width: 1440px) {
-   .nav {
-    display: none;
+.nav a,
+    .contacts a,
+    .contacts p {
+        font-size: 20px;
+        
+    }
+.container {
+    justify-content: space-between;
+}
+.socials a:hover,
+.socials a:focus {
+    color: #c7a978;
 }
 }

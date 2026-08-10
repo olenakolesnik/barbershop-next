@@ -147,10 +147,18 @@ background: transparent;
        font-family: var(--font-libre);
        color: #fff;
    }
+   .menuListDesctop a:hover,
+   .menuListDesctop a:focus-visible {
+       color: #c7a978;
+   }
    .phone a {
          text-decoration: none;
          font-family: var(--font-libre);
          color: #fff;
+   }
+   .phone a:hover,
+   .phone a:focus-visible {
+       color: #c7a978;
    }
    .logoDesctop {
     display: block;
@@ -180,5 +188,9 @@ display: flex;
    .container {
        padding: 20px;
    }
-  
+   .btnDesctop:hover,
+   .btnDesctop:focus-visible {
+color: #1a1a1a;
+    background-color: #c7a978;
+   }
 }
