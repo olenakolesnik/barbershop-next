@@ -10,6 +10,9 @@ background: transparent;
     box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
         background: #0a0102;
 }
+.desktopMenu {
+    display: none;
+}
 .container {
     position: relative;
     display: flex;
@@ -106,8 +109,76 @@ background: transparent;
                                     font-size: 28px;
                                     cursor: pointer;
                                 }
+
 @media (min-width: 768px) {
-  .container {
-    padding: 46px;
-  }
+    .container {
+            padding: 46px;
+        }
+  
+}
+@media (min-width: 1439px) {
+    .mobileMenu {
+            display: none;
+        }
+    
+        .logo {
+            display: none;
+        }
+    
+        .iconBtn {
+            display: none;
+        }
+        .desktopMenu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+                .menuListDesctop {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 30px;
+                    list-style: none;
+                    font-family: var(--font-libre);
+                        color: #fff;
+                }
+   .menuListDesctop a {
+       text-decoration: none;
+       font-family: var(--font-libre);
+       color: #fff;
+   }
+   .phone a {
+         text-decoration: none;
+         font-family: var(--font-libre);
+         color: #fff;
+   }
+   .logoDesctop {
+    display: block;
+  margin-right: 50px;
+  margin-left: 120px;
+   }
+   .btnDesctop {
+    display: block;
+  margin-right: 50px;
+  margin-left: 50px;
+  min-width: 220px;
+  height: 60px;
+  font-family: var(--font-libre);
+  font-size: 14px;
+    color: #fff;    
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid #fff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    text-align: center;
+}
+   .container {
+       padding: 20px;
+   }
+  
 }

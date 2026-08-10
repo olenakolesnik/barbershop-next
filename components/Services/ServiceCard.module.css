@@ -99,3 +99,8 @@
             }
             
         }
+                 @media (min-width: 1439px) {
+                     .card {
+                         padding: 24px 30px;
+                     }
+                    }

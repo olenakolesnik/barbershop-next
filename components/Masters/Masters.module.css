@@ -38,7 +38,9 @@
     /* як на макеті */
     overflow: hidden;
 }
-
+.masterImageD {
+    display: none;
+}
 .masterImage {
     object-fit: cover;
     width: 100%;
@@ -106,3 +108,26 @@
             font-size: 24px;
          }
                         }
+   @media (min-width: 1439px) {
+       .masters {
+        padding: 34px 119px;
+       }
+       .title {
+        font-size: 48px;
+        margin-bottom: 23px;
+       }
+       .subtitle {
+        font-size: 24px;
+        margin-bottom: 4%;
+    }
+         .masterCard {
+             width: calc(50% - 0px);
+             height: 337px;
+         }
+         .masterImageD {
+             display: block;
+             object-fit: cover;
+             width: 100%;
+             height: auto;
+         }
+   }

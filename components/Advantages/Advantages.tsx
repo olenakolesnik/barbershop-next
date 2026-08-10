@@ -10,7 +10,9 @@ export default function Advantages() {
           <div className={css.box}>
           <div className={css.icon}>
             <Image src="/icons/Group.svg" alt="Бритва" width={28}
-  height={28}/>
+                height={28} className={css.iconMobile} />
+              <Image src="/icons/Group.svg" alt="Бритва" width={50}
+  height={50} className={css.iconDesctop}/>
           </div>
           <div className={css.description}>
           <h3 className={css.title}>Професійни догляд</h3>
@@ -24,7 +26,9 @@ export default function Advantages() {
           <div className={css.box}>
           <div className={css.icon}>
             <Image src="/icons/armchair.svg" alt="Крісло" width={28}
-  height={28}/>
+                height={28} className={css.iconMobile} />
+               <Image src="/icons/armchair.svg" alt="Крісло" width={50}
+  height={50} className={css.iconDesctop}/>
             </div>
             <div className={css.description}>
           <h3 className={css.title}>Атмосфера та сервіс</h3>
@@ -38,7 +42,9 @@ export default function Advantages() {
           <div className={css.box}>
           <div className={css.icon}>
             <Image src="/icons/beard-oil.svg" alt="Масло для бороди" width={28}
-  height={28}/>
+                height={28} className={css.iconMobile} />
+              <Image src="/icons/beard-oil.svg" alt="Масло для бороди" width={50}
+  height={50} className={css.iconDesctop}/>
             </div>
             <div className={css.description}>
           <h3 className={css.title}>Якісні засоби догляду</h3>

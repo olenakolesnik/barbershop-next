@@ -24,6 +24,13 @@ export default function Hero() {
             fill
             priority
             className={css.bgTablet}
+        />
+         <Image
+            src="/images/heroD.webp"
+            alt="boy"
+            fill
+            priority
+            className={css.bgDesctop}
           />
         <div className={css.overlay}></div>
         <div className={css.container}>

@@ -84,6 +84,9 @@ font-size: 16px;
             display: none;
             object-fit: cover;
             z-index: 0;
+            .bgDesctop {
+                display: none;
+            }
         }   
         .overlay {
             position: absolute;
@@ -117,3 +120,30 @@ font-size: 16px;
                                             display: block;
                                         }
                  }
+@media (min-width: 1439px) {
+    .bgDesctop {
+        display: block;
+    }
+    .bgTablet {
+        display: none;
+        height: 600px;
+    }
+        .locationCard {
+            width: 500px;
+            height: 280px;
+            padding: 70px 88px;
+        }
+                .locationTitle {
+                    font-size: 30px;
+                    margin-bottom: 25px;
+                }
+             .address {
+              margin-bottom: 25px;
+             font-size: 20px;
+             }
+             .locationCard {
+                top: 50%;
+                    right: 20px;
+                    transform: translateY(-50%);
+             }
+}

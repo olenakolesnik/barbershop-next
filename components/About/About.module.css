@@ -37,19 +37,21 @@
     }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1439px) {
     .about {
-        padding: 110px 0;
+        padding: 33px 0;
+        width: 660px;
     }
 
     .title {
-        font-size: 84px;
+        font-size: 48px;
     }
 
     .content {
-        max-width: 760px;
+        max-width: 600px;
     }
 
     .content p {
-        font-size: 22px;
+        font-size: 16px;
+        font-weight: 300;
     } }

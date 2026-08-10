@@ -10,12 +10,20 @@ export default function Masters() {
           <div className={css.masterList}>
           <div className={css.masterCard}>
            <Image
+                  src="/images/boy1D.webp"
+                  alt="Barbershop"
+                  width={600}
+              height={338}
+              className={css.masterImageD}
+              />
+               <Image
                   src="/images/boy1.webp"
                   alt="Barbershop"
                   width={321}
               height={361}
               className={css.masterImage}
-            />
+              />
+           
             <div className={css.overlay}></div>
 
 <div className={css.info}>
@@ -23,7 +31,14 @@ export default function Masters() {
   <p className={css.text}>Старший майстер</p>
 </div>
           </div>
-          <div className={css.masterCard}>
+            <div className={css.masterCard}>
+              <Image
+                  src="/images/boy2D.webp"
+                  alt="Barbershop"
+                  width={600}
+              height={338}
+              className={css.masterImageD}
+              />
           <Image
                   src="/images/boy2.webp"
                   alt="Barbershop"
@@ -39,7 +54,14 @@ export default function Masters() {
 </div>
           </div>
          
-          <div className={css.masterCard}>
+            <div className={css.masterCard}>
+              <Image
+                  src="/images/GirlD.webp"
+                  alt="Barbershop"
+                  width={600}
+              height={338}
+              className={css.masterImageD}
+              />
           <Image
                   src="/images/girl.webp"
                   alt="Barbershop"
@@ -55,6 +77,13 @@ export default function Masters() {
             </div>
             </div>
             <div className={css.masterCard}>
+              <Image
+                  src="/images/boy3D.webp"
+                  alt="Barbershop"
+                  width={600}
+              height={338}
+              className={css.masterImageD}
+              />
           <Image
                   src="/images/boy3.webp"
                   alt="Barbershop"

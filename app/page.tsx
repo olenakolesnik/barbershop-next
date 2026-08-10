@@ -1,5 +1,5 @@
-import About from "@/components/About/About";
-import Advantages from "@/components/Advantages/Advantages";
+
+import AboutDesctop from "@/components/AboutDesctop/AboutDesctop";
 import Contact from "@/components/Contact/Contact";
 import Footer from "@/components/Footer/Footer";
 import Gallery from "@/components/Gallery/Gallery";
@@ -15,8 +15,7 @@ export default function Home() {
       <Header/>
       <main>
         <Hero />
-        <About />
-        <Advantages />
+        <AboutDesctop />
         <Gallery />
         <Services />
         <Masters />

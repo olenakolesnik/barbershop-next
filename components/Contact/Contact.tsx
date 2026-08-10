@@ -21,6 +21,13 @@ export default function Contact() {
             priority
             className={css.bgTablet}
           />
+           <Image
+            src="/images/mapD.webp"
+            alt="map"
+            fill
+            priority
+            className={css.bgDesctop}
+          />
           <div className={css.overlay}></div>
   <div className={css.locationCard}>
     <h2 className={css.locationTitle}>The Main Barbershop</h2>
@@ -35,7 +42,7 @@ export default function Contact() {
                 height={20}
                 className={css.icon} />
       
-      <span>Львів, вул. Кульпарківська, 93</span>
+      <span className={css.addressText}>Львів, вул. Кульпарківська, 93</span>
     </a>
 
     <a href="tel:+380777777777" className={css.phone}>

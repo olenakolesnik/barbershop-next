@@ -4,40 +4,59 @@
     grid-template-columns: repeat(2, 1fr);
 }
 
-.gallery img {
+.galleryMobile {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.imageWrapper {
+.galleryDesktop {
     display: none;
 }
 
 @media (min-width: 768px) {
+    .gallery {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+    }
+
     .galleryMobile {
         display: none;
     }
-    .gallery {
-        display: flex;
-        justify-content: center;
-        gap: 4px;
-        overflow: hidden;
-      
+
+    .galleryDesktop {
+        display: block;
+        width: 100%;
     }
 
-    .imageWrapper {
-        display: block;
-        position: relative;
-
-        width: 53vw;
+    .galleryDesktop :global(.swiper) {
+        width: 100%;
         height: 350px;
-
-        flex-shrink: 0;
-        overflow: hidden;
     }
 
-    .galleryTablet {
-        display: block;
+    .galleryDesktop :global(.swiper-slide) {
+        height: 350px;
+    }
+
+    .galleryDesktop :global(.swiper-slide) img {
+        width: 100%;
+        height: 350px;
         object-fit: cover;
+        display: block;
     }
+}
+@media (min-width: 1439px) {
+    .galleryDesktop :global(.swiper) {
+        height: 400px;
+    }
+
+    .galleryDesktop :global(.swiper-slide) {
+        height: 400px;
+    }
+
+    .galleryDesktop :global(.swiper-slide) img {
+        height: 400px;
+    }
+
 }

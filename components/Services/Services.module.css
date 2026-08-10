@@ -77,3 +77,19 @@ font-size: 16px;
     background-color: #c7a978;
 }
 }
+@media (min-width: 1439px) {
+    .services {
+            padding: 50px 119px;
+        }
+.grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .title {
+        font-size: 48px;
+        margin-bottom: 23px;
+    }
+    .button {
+        font-size: 18px;
+        max-width: 500px;
+    }
+}
