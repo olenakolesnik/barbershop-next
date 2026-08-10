@@ -34,7 +34,7 @@ export default function Footer() {
 
         <div className={css.socials}>
           <a href="#" aria-label="Facebook"><Image src="./icons/fb.svg" alt="Facebook" width={13} height={25}/></a>
-          <a href="#" aria-label="Instagram"><Image src="./icons/inst.svg" alt="Instagram" width={20} height={20}/></a>
+          <a href="#" aria-label="Instagram"><Image src="./icons/Inst.svg" alt="Instagram" width={20} height={20}/></a>
         </div>
           </div>
           
