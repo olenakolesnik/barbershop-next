@@ -83,11 +83,11 @@ font-size: 16px;
  .bgTablet {
             display: none;
             object-fit: cover;
-            z-index: 0;
-            .bgDesctop {
+            z-index: 0;}
+    .bgDesctop {
                 display: none;
             }
-        }   
+         
         .overlay {
             position: absolute;
             inset: 0;
